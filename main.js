@@ -15,7 +15,7 @@ const findEmptyCell = (puzzle) => {
 const sudokuSolver = (puzzle) => {
     const emptyCell = findEmptyCell(puzzle);
     if (emptyCell === null) {
-        console.log(puzzle);
+        puzzle.forEach(row => console.log(JSON.stringify(row)));
         return true
     };
     const { rowIndex, colIndex } = emptyCell;
@@ -33,17 +33,17 @@ const sudokuSolver = (puzzle) => {
     return false;
 }
 
-// const puzzle = [
-//     [5, 3, 0, 0, 7, 0, 0, 0, 0],
-//     [6, 0, 0, 1, 9, 5, 0, 0, 0],
-//     [0, 9, 8, 0, 0, 0, 0, 6, 0],
-//     [8, 0, 0, 0, 6, 0, 0, 0, 3],
-//     [4, 0, 0, 8, 0, 3, 0, 0, 1],
-//     [7, 0, 0, 0, 2, 0, 0, 0, 6],
-//     [0, 6, 0, 0, 0, 0, 2, 8, 0],
-//     [0, 0, 0, 4, 1, 9, 0, 0, 5],
-//     [0, 0, 0, 0, 8, 0, 0, 7, 9]
-// ];
+const puzzle = [
+    [5, 3, 0, 0, 7, 0, 0, 0, 0],
+    [6, 0, 0, 1, 9, 5, 0, 0, 0],
+    [0, 9, 8, 0, 0, 0, 0, 6, 0],
+    [8, 0, 0, 0, 6, 0, 0, 0, 3],
+    [4, 0, 0, 8, 0, 3, 0, 0, 1],
+    [7, 0, 0, 0, 2, 0, 0, 0, 6],
+    [0, 6, 0, 0, 0, 0, 2, 8, 0],
+    [0, 0, 0, 4, 1, 9, 0, 0, 5],
+    [0, 0, 0, 0, 8, 0, 0, 7, 9]
+];
 
 // const puzzle = [
 //     [0, 0, 0, 0, 0, 0, 2, 0, 0],
@@ -66,13 +66,17 @@ const sudokuSolver = (puzzle) => {
 //     [0, 1, 0, 3, 0, 5]
 // ]
 
-const puzzle = [
-    [1, 0, 0, 4],
-    [0, 4, 1, 0],
-    [0, 1, 4, 0],
-    [4, 0, 0, 1]
-];
-console.log(sudokuSolver(puzzle));
+// const puzzle = [
+//     [1, 0, 0, 4],
+//     [0, 4, 1, 0],
+//     [0, 1, 4, 0],
+//     [4, 0, 0, 1]
+// ];
+
+console.log("\nPuzzle \n------\n")
+puzzle.forEach(row => console.log(JSON.stringify(row)))
+console.log("\nSolution \n---------\n")
+sudokuSolver(puzzle);
 
 module.exports = {
     sudokuSolver,
