@@ -12,46 +12,24 @@ const findEmptyCell = (puzzle) => {
 }
 
 
-const isNumberValid = (rowIndex, colIndex, number, arr) => {
-    const excludedNumbers = getExcludedNumberArr(rowIndex, colIndex, arr);
-    return excludedNumbers.includes(number);
-}
-
-const backtracking = (rowIndex, colIndex, prevExcludedNumber, puzzle) => {
-    if (!prevExcludedNumber.includes(puzzle[rowIndex][colIndex])) {
-        backtracking(rowIndex, colIndex - 2, prevExcludedNumber, puzzle)
-    }
-    const excludedNumber = getExcludedNumberArr(rowIndex, colIndex, puzzle);
-    // console.log(excludedNumber, rowIndex, colIndex, puzzle)
-    if (excludedNumber[0] === undefined) {
-        backtracking(rowIndex, colIndex - 1, excludedNumber, puzzle);
-    } else {
-        puzzle[rowIndex][colIndex] = excludedNumber[0];
-    }
-}
-
 const sudokuSolver = (puzzle) => {
     const emptyCell = findEmptyCell(puzzle);
+    if (emptyCell === null) return true;
+    const { rowIndex, colIndex } = emptyCell;
+    const ExcludedNumbers = getExcludedNumberArr(rowIndex, colIndex, puzzle);
 
-    if (emptyCell !== null) {
+    for (const number of ExcludedNumbers) {
+        puzzle[rowIndex][colIndex] = number;
 
-        const { rowIndex, colIndex } = emptyCell;
-        if (rowIndex === 2) return;
-        let excludedNumber = getExcludedNumberArr(rowIndex, colIndex, puzzle);
-
-        if (excludedNumber[0] === undefined) {
-            excludedNumber[0] = 0;
-            backtracking(rowIndex, colIndex - 1, excludedNumber, puzzle);
+        if (sudokuSolver(puzzle)) {
+            return true;
         }
-        puzzle[rowIndex][colIndex] = excludedNumber[0];
 
-
-        sudokuSolver(puzzle);
+        puzzle[rowIndex][colIndex] = 0;
     }
-    return puzzle;
-
-
+    return false;
 }
+
 const puzzle = [
     [5, 3, 0, 0, 7, 0, 0, 0, 0],
     [6, 0, 0, 1, 9, 5, 0, 0, 0],
@@ -64,7 +42,7 @@ const puzzle = [
     [0, 0, 0, 0, 8, 0, 0, 7, 9]
 ];
 
-console.log(sudokuSolver(puzzle))
+console.log(sudokuSolver(puzzle));
 
 module.exports = {
     sudokuSolver,
